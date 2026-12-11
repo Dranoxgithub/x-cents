@@ -2,10 +2,12 @@
 
 A personal Chrome side panel for turning your opinion about an individual X post into a reply. It prepares a prompt for your regular ChatGPT conversation and keeps your opinion and style in Chrome’s local extension storage by post.
 
-## Install
+## Install from GitHub
 
-1. In Chrome 116 or newer, open `chrome://extensions` and enable **Developer mode**.
-2. Choose **Load unpacked** and select the included `dist/` directory. It contains `manifest.json`.
+1. Download and extract one of these ZIPs:
+   - [X cents 1.0.6 package](release/x-cents-1.0.6.zip) — use the extracted folder that directly contains `manifest.json`.
+   - **Code → Download ZIP** — use the `dist/` folder inside the extracted repository, usually `x-cents-main/dist/`. That folder contains `manifest.json`.
+2. In Chrome 116 or newer, open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the folder from step 1. Keep the extracted folder in place while using the extension.
 3. Open an individual X status page. Click **X cents** in the toolbar or Chrome’s extensions menu to open the side panel. If the X tab was already open when you installed or reloaded the extension, refresh it once.
 4. In the panel’s **Settings**, paste the URL of your regular ChatGPT conversation or a Project with default memory. An empty setting opens ChatGPT home. Memory recall depends on your ChatGPT settings.
 
