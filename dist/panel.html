@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X cents</title>
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="sidepanel/panel.js"></script>
+</head>
+<body>
+  <header>
+    <h1>X cents</h1>
+    <button id="settings-button" type="button" aria-expanded="false" aria-controls="settings">Settings</button>
+  </header>
+  <main>
+    <form id="settings" hidden>
+      <label for="destination">ChatGPT conversation or Project URL</label>
+      <input id="destination" type="url" inputmode="url" placeholder="https://chatgpt.com/">
+      <p class="hint">For memory, use a regular chat or a Project with default memory. Recall depends on your ChatGPT settings.</p>
+      <label for="default-style">Default style</label>
+      <select id="default-style"></select>
+      <div class="actions">
+        <button type="submit">Save settings</button>
+        <button type="button" id="reset-settings">Reset settings</button>
+      </div>
+      <p id="settings-status" role="status"></p>
+    </form>
+
+    <section aria-labelledby="post-heading">
+      <h2 id="post-heading">X post</h2>
+      <p id="detection" role="status">Checking the active tab…</p>
+      <a id="return-to-post" target="_blank" rel="noreferrer" hidden></a>
+      <div id="post-detail" hidden>
+        <div class="post-meta"><strong id="author"></strong><a id="post-url" target="_blank" rel="noreferrer"></a></div>
+        <p id="post-text" class="post-text"></p>
+        <button id="toggle-text" type="button" aria-expanded="false" aria-controls="post-text" hidden>Show full text</button>
+        <blockquote id="quote" hidden></blockquote>
+        <p id="post-warning" class="hint" hidden></p>
+        <details id="manual">
+          <summary>Enter post text manually</summary>
+          <label for="manual-context">Post text</label>
+          <textarea id="manual-context" rows="3" placeholder="Paste the original post text"></textarea>
+        </details>
+      </div>
+    </section>
+
+    <section id="workflow" aria-label="Reply workflow" hidden>
+      <div class="group">
+        <label for="opinion">Your opinion</label>
+        <textarea id="opinion" rows="4" required placeholder="What do you want to say about this post?"></textarea>
+        <label for="style">Style</label>
+        <select id="style"></select>
+        <div class="actions">
+          <button id="generate" aria-describedby="generation-hint" class="primary" type="button">Generate draft</button>
+          <button id="regenerate" type="button">Regenerate</button>
+        </div>
+        <p id="generation-hint" class="hint" role="status" hidden></p>
+        <p class="hint">Submit the prompt in ChatGPT, then use its Copy button and paste the reply into X.</p>
+        <div id="prompt-fallback" hidden>
+          <label for="prompt">Prepared prompt</label>
+          <textarea id="prompt" readonly rows="4"></textarea>
+          <div class="actions">
+            <button id="copy-prompt" type="button">Copy prompt</button>
+            <button id="open-chat" type="button">Open ChatGPT</button>
+          </div>
+        </div>
+      </div>
+
+
+      <button id="clear" class="quiet" type="button">Clear this post’s inputs</button>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <p id="storage-error" role="alert" hidden></p>
+  </main>
+  <dialog id="confirmation" aria-labelledby="confirmation-text">
+    <form method="dialog">
+      <p id="confirmation-text"></p>
+      <div class="actions">
+        <button value="cancel" autofocus>Cancel</button>
+        <button id="confirm-action" class="primary" value="confirm">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

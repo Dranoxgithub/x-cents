@@ -1,0 +1,14 @@
+{
+  "name": "x-cents",
+  "version": "1.0.6",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc && cp -R extension/. dist/",
+    "test": "npm run build && node --test"
+  },
+  "devDependencies": {
+    "linkedom": "0.18.12",
+    "typescript": "5.9.3"
+  }
+}

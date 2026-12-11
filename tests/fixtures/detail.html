@@ -1,0 +1,24 @@
+<!doctype html>
+<html dir="ltr" lang="en">
+<head><meta charset="utf-8"></head>
+<body>
+<main>
+  <div data-testid="primaryColumn">
+    <article data-testid="tweet">
+      <div data-testid="User-Name"><a href="/parent">Parent</a><a href="/parent/status/400"><time>Yesterday</time></a></div>
+      <div data-testid="tweetText">The previous post links to <a href="/target/status/401">the target</a>.</div>
+    </article>
+    <article data-testid="tweet">
+      <div data-testid="User-Name"><a href="/target">Target</a><span>@target</span></div>
+      <div lang="en" dir="auto">The hydrated post body.</div>
+      <div data-testid="quoteTweet">
+        <a href="/quoted/status/399">Quoted timestamp</a>
+        <div data-testid="tweetText">Quoted text.</div>
+      </div>
+      <div><a href="/target/status/401?s=20" role="link">9:30 PM · Dec 9, 2026</a></div>
+      <a href="/target/status/401/analytics">24 Views</a>
+    </article>
+  </div>
+</main>
+</body>
+</html>
